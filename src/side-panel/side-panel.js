@@ -80,8 +80,77 @@ document.addEventListener("DOMContentLoaded", () => {
   function appendMessage(text, sender) {
     const messageElement = document.createElement("div");
     messageElement.classList.add("message", `${sender}-message`);
-    messageElement.textContent = text;
-    outputContainer.appendChild(messageElement);
+
+    // For AI messages, create a wrapper with copy control
+    if (sender === 'ai') {
+      const contentEl = document.createElement('div');
+      contentEl.className = 'message-content';
+      contentEl.textContent = text;
+
+      const controlsEl = document.createElement('div');
+      controlsEl.className = 'message-controls';
+
+      const copyBtn = document.createElement('button');
+      copyBtn.className = 'copy-btn';
+      copyBtn.type = 'button';
+      copyBtn.title = 'Copy response';
+      copyBtn.innerText = 'Copy';
+
+      // transient label for feedback
+      const copiedLabel = document.createElement('span');
+      copiedLabel.className = 'copied-label';
+      copiedLabel.setAttribute('aria-hidden', 'true');
+      copiedLabel.innerText = 'Copied!';
+      copiedLabel.style.display = 'none';
+
+      controlsEl.appendChild(copyBtn);
+      controlsEl.appendChild(copiedLabel);
+
+      messageElement.appendChild(contentEl);
+      messageElement.appendChild(controlsEl);
+      outputContainer.appendChild(messageElement);
+
+      // Copy handler using Clipboard API with fallback
+      copyBtn.addEventListener('click', async () => {
+        const textToCopy = contentEl.textContent || '';
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(textToCopy);
+          } else {
+            // Fallback: use a temporary textarea
+            const ta = document.createElement('textarea');
+            ta.value = textToCopy;
+            // Move off-screen
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+
+          // show confirmation briefly
+          copiedLabel.style.display = 'inline-block';
+          setTimeout(() => {
+            copiedLabel.style.display = 'none';
+          }, 1400);
+        } catch (err) {
+          console.error('Copy failed', err);
+          // Optionally provide a fallback visual cue
+          copiedLabel.innerText = 'Failed';
+          copiedLabel.style.display = 'inline-block';
+          setTimeout(() => {
+            copiedLabel.style.display = 'none';
+            copiedLabel.innerText = 'Copied!';
+          }, 1800);
+        }
+      });
+
+    } else {
+      // user or loading messages remain simple text nodes
+      messageElement.textContent = text;
+      outputContainer.appendChild(messageElement);
+    }
     // Scroll to the bottom to see the latest message
     outputContainer.scrollTop = outputContainer.scrollHeight;
     return messageElement;
