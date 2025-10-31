@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Easy Mail",
+  "version": "1.0.0",
+  "description": "Summarizes and organizes emails using the Chrome Built-in AI (Gemini Nano).",
+  "permissions": ["sidePanel", "identity", "tabs", "scripting"],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzYE8BYEzqxwNzLOj4ROKDYWK5O9aTizrOE9przUIOisarGcoZNQZd3a1Getwo3BkxOmfpoHyuBHY9pK6xJuCrTID33XBrF9Ds/cW/ye/TkX+u5yXzgR+Stt4agbOWeXym3PrCpvecCEE/HNe6xz9DXTH+xAAgJXUG14ELMmF0w0LNHr1eOdKIHJMn2Ar3G6yXq9boi3bX9rGWHPaluX6L4KJydaRf5C2xaQ4BaxozmV7WU4cZmhtFNmxruDVVYTiP25xvFGsKzIHnUcpNYfygBcBLKx3MS9rRw9dRx0NpUYAaigAhP2xMobJ/rneJ1p0CDkOxzljOedWX09PAvx2bQIDAQAB",
+  "host_permissions": ["https://mail.google.com/*"],
+  "trial_tokens": [
+    "A8+zXe3o1RFyqOEKH8qbqeavylbI+5Mu/D7PY4dHVWr6H2hsXGVm3CBSHdnRz+pwIW1u1N/P2dQunYymHIWimQwAAACAeyJvcmlnaW4iOiJjaHJvbWUtZXh0ZW5zaW9uOi8vaWZjYWhiYW1rb2lqYmVwb2dnZm1rbmVtamtjZGVhaWsiLCJmZWF0dXJlIjoiQUlXcml0ZXJBUEkiLCJleHBpcnkiOjE3Njk0NzIwMDAsImlzVGhpcmRQYXJ0eSI6dHJ1ZX0=",
+    "Av00UPCHnYgBYZ0IpVuTxiItLhoaO5VZJbAWl1XnIl4Y7Jx5f7MWeXoOgoJmxNat4O3bgkbYAZOFCQaxjxTk6gQAAABueyJvcmlnaW4iOiJjaHJvbWUtZXh0ZW5zaW9uOi8vaWZjYWhiYW1rb2lqYmVwb2dnZm1rbmVtamtjZGVhaWsiLCJmZWF0dXJlIjoiQUlSZXdyaXRlckFQSSIsImV4cGlyeSI6MTc3NjcyOTYwMH0=",
+    "AhWzqU00p26m891ixk0CVMZ+18YVQLHLr0iwWc3SvGgONUDr1sITUuWd7+sBTIDR2+qz5ax5pTp0bWUCD6374wgAAABxeyJvcmlnaW4iOiJjaHJvbWUtZXh0ZW5zaW9uOi8vaWZjYWhiYW1rb2lqYmVwb2dnZm1rbmVtamtjZGVhaWsiLCJmZWF0dXJlIjoiQUlQcm9vZnJlYWRlckFQSSIsImV4cGlyeSI6MTc3OTE0ODgwMH0="
+  ],
+  "action": {
+    "default_title": "Open Easy Mail"
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "side_panel": {
+    "default_path": "src/side-panel/side-panel.html"
+  },
+  "icons": {
+    "16": "images/icon-16.png",
+    "32": "images/icon-32.png",
+    "48": "images/icon-48.png",
+    "128": "images/icon-128.png"
+  }
+}
